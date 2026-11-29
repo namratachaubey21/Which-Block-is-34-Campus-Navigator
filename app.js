@@ -598,7 +598,7 @@ function generatePathToBlock34(fromNodeId = 'gate1') {
   const result = calculateShortestPath(fromNodeId, 'b34_floor5');
   if (result) {
     result.customTitle = "★ Official Pathway: Block 34 (CSE Labs, 5th Floor)";
-    result.customTag = "Compulsory Project Target P10";
+    result.customTag = "School of Computer Science & Engineering (Floor 5)";
     result.specialTip = "PRO TIP: Block 34 is directly connected to Block 33. Walk past the Block 33 helpdesk, cross the enclosed skybridge, and take Lift B to Floor 5 for rooms 34-501 to 34-512!";
   }
   return result;
@@ -617,8 +617,8 @@ function generatePathToBlock36(fromNodeId = 'gate1') {
 function generatePathToBlock37(fromNodeId = 'gate1') {
   const result = calculateShortestPath(fromNodeId, 'b37_entrance');
   if (result) {
-    result.customTitle = "★ Official Pathway: Block 37 (The Hidden North Wing / Multimedia)";
-    result.customTag = "Hardest to Find on Campus (Survey Pain Point #1)";
+    result.customTitle = "★ Official Pathway: Block 37 (North Wing / Multimedia Studios)";
+    result.customTag = "North Wing (Adjacent to Block 35 Cafeteria)";
     result.specialTip = "CRITICAL SECRET: Block 37 is perpendicular to Block 35 on the North side! Do NOT walk outside along the main road. Enter Block 35, look for the cafeteria, and turn down the North corridor into the glass-paneled breezeway!";
   }
   return result;

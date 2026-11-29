@@ -111,56 +111,130 @@ function updateAuthUI() {
   }
 }
 
-function handleUmsLogin(event) {
-  if (event) event.preventDefault();
-
-  const regInput = document.getElementById('umsRegInput').value.trim();
-  const passInput = document.getElementById('umsPassInput').value.trim();
-
-  if (!regInput) {
-    alert("Please enter your Registration Number.");
-    return;
+// Toast notification helper (prevents disruptive alert pauses)
+function showToastNotification(message, type = 'success') {
+  let toast = document.getElementById('appToastNotification');
+  if (!toast) {
+    toast = document.createElement('div');
+    toast.id = 'appToastNotification';
+    toast.className = 'fixed top-5 right-5 z-[100] max-w-sm px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-3 text-xs font-semibold transition-all duration-300 transform translate-y-[-20px] opacity-0 pointer-events-none';
+    document.body.appendChild(toast);
   }
 
+  const isSuccess = type === 'success';
+  toast.className = `fixed top-5 right-5 z-[100] max-w-sm px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-3 text-xs font-semibold ${
+    isSuccess ? 'bg-emerald-950 border border-emerald-500 text-emerald-200 shadow-emerald-950/60' : 'bg-amber-950 border border-amber-500 text-amber-200 shadow-amber-950/60'
+  } transition-all duration-300 transform translate-y-0 opacity-100`;
+
+  toast.innerHTML = `<i class="fa-solid ${isSuccess ? 'fa-circle-check text-emerald-400' : 'fa-triangle-exclamation text-amber-400'} text-base"></i><span>${message}</span>`;
+
+  setTimeout(() => {
+    toast.className = toast.className.replace('translate-y-0 opacity-100', 'translate-y-[-20px] opacity-0 pointer-events-none');
+  }, 4000);
+}
+
+function handleUmsLogin(event) {
+  if (event) {
+    event.preventDefault();
+    event.stopPropagation();
+  }
+
+  const regInput = document.getElementById('umsRegInput') ? document.getElementById('umsRegInput').value.trim() : '';
+  const nameInput = document.getElementById('umsNameInput') ? document.getElementById('umsNameInput').value.trim() : '';
+  const passInput = document.getElementById('umsPassInput') ? document.getElementById('umsPassInput').value.trim() : '';
+  const hostelInput = document.getElementById('umsHostelInput') ? document.getElementById('umsHostelInput').value : 'hostels_bh';
+
+  if (!regInput) {
+    showToastNotification("Please enter your Registration Number / Student ID.", 'warning');
+    return false;
+  }
+
+  // Check if matches team members by Reg No
   if (mockUmsStudents[regInput]) {
     currentUser = JSON.parse(JSON.stringify(mockUmsStudents[regInput]));
   } else {
-    // Custom Student
-    currentUser = {
-      regNo: regInput,
-      rollNo: 'Guest',
-      name: `Student (${regInput})`,
-      role: 'Student',
-      email: `${regInput}@lpu.in`,
-      program: 'LPU Enrolled Student',
-      section: 'Sec-A',
-      defaultHostel: 'hostels_bh',
-      timetable: [
-        { id: 'c1', time: '09:00 AM', course: 'CSE Lecture', blockId: 'b34_floor5', room: '34-501 (Floor 5)', type: 'Lecture', instructor: 'Faculty' },
-        { id: 'c2', time: '11:30 AM', course: 'Mathematics', blockId: 'b36_ground', room: '36-201 (Floor 2)', type: 'Lecture', instructor: 'Faculty' },
-        { id: 'c3', time: '02:00 PM', course: 'Studio Lab', blockId: 'b37_entrance', room: '37-302 (Floor 3)', type: 'Lab', instructor: 'Faculty' }
-      ]
-    };
+    // Check if user entered Roll No (e.g., '25', '28', '24', '19')
+    const matchedByRoll = Object.values(mockUmsStudents).find(s => s.rollNo === regInput);
+    if (matchedByRoll) {
+      currentUser = JSON.parse(JSON.stringify(matchedByRoll));
+    } else {
+      // Universal Student Profile (Accepts ANY student from LPU)
+      const studentName = nameInput || `Student (${regInput})`;
+      currentUser = {
+        regNo: regInput,
+        rollNo: regInput.length <= 4 ? regInput : regInput.slice(-4),
+        name: studentName,
+        role: 'LPU Enrolled Student',
+        email: `${regInput.toLowerCase().replace(/\s+/g, '')}@lpu.in`,
+        program: 'B.Tech Computer Science & Engineering',
+        section: 'K23DT',
+        defaultHostel: hostelInput,
+        timetable: [
+          {
+            id: 'c1',
+            time: '09:00 AM',
+            course: 'CSE326: Computer Networks Lab',
+            blockId: 'b34_floor5',
+            room: '34-502 (Floor 5)',
+            type: 'Lab',
+            instructor: 'Dr. Sharma'
+          },
+          {
+            id: 'c2',
+            time: '11:30 AM',
+            course: 'INT213: Design Thinking & Algorithms',
+            blockId: 'b36_ground',
+            room: '36-204 (Audi)',
+            type: 'Lecture',
+            instructor: 'Prof. J. Singh'
+          },
+          {
+            id: 'c3',
+            time: '02:00 PM',
+            course: 'CAP412: Multimedia & UI/UX Studio',
+            blockId: 'b37_entrance',
+            room: '37-302 (North Wing)',
+            type: 'Studio',
+            instructor: 'Prof. Ananya'
+          }
+        ]
+      };
+    }
   }
 
+  // Pre-select starting point
+  if (currentUser.defaultHostel && document.getElementById('startSelect')) {
+    document.getElementById('startSelect').value = currentUser.defaultHostel;
+  }
+
+  // Save session
   localStorage.setItem('lpu_nav_user_session', JSON.stringify(currentUser));
   updateAuthUI();
   renderTimetable();
   toggleModal('umsLoginModal');
 
-  // If user has a default hostel, pre-select it in start dropdown
-  if (currentUser.defaultHostel && document.getElementById('startSelect')) {
-    document.getElementById('startSelect').value = currentUser.defaultHostel;
+  // Friendly toast notification
+  showToastNotification(`🎉 Welcome, ${currentUser.name}! UMS timetable synced with Block 34, 36 & 37 classes.`, 'success');
+
+  // Sync with live GPS peer radar
+  if (typeof updateCurrentUserGpsOnServer === 'function') {
+    updateCurrentUserGpsOnServer(31.25435, 75.70425, 4);
   }
 
-  alert(`Welcome, ${currentUser.name}! Your UMS timetable has been synchronized.`);
+  return false;
 }
 
-function quickSelectDemoUser(regNo) {
+function quickSelectDemoUser(regNo, event) {
+  if (event) {
+    event.preventDefault();
+    event.stopPropagation();
+  }
   if (mockUmsStudents[regNo]) {
-    document.getElementById('umsRegInput').value = regNo;
-    document.getElementById('umsPassInput').value = "********";
-    handleUmsLogin();
+    const student = mockUmsStudents[regNo];
+    if (document.getElementById('umsRegInput')) document.getElementById('umsRegInput').value = student.regNo;
+    if (document.getElementById('umsNameInput')) document.getElementById('umsNameInput').value = student.name;
+    if (document.getElementById('umsPassInput')) document.getElementById('umsPassInput').value = "••••••••";
+    handleUmsLogin(event);
   }
 }
 
@@ -171,7 +245,7 @@ function resetUserSession() {
   localStorage.setItem('lpu_nav_user_session', JSON.stringify(currentUser));
   updateAuthUI();
   renderTimetable();
-  alert("Session reset to default student profile (Namrata Kumari, Roll 25).");
+  showToastNotification("Session reset to default student profile (Namrata Kumari, Roll 25).", 'success');
 }
 
 // ==========================================
@@ -1535,8 +1609,15 @@ function findNearestCampusNode(lat, lng) {
 // Initialize Leaflet Live GIS Map
 function initLeafletMap() {
   if (typeof L === 'undefined') {
-    console.warn('Leaflet library not loaded. Falling back to Architectural Blueprint mode.');
-    switchMapView('schematic');
+    console.warn('Leaflet library loading... Scheduling retry');
+    setTimeout(() => {
+      if (typeof L !== 'undefined') {
+        initLeafletMap();
+      } else {
+        console.warn('Leaflet CDN unavailable. Switching to Architectural Blueprint view.');
+        switchMapView('schematic');
+      }
+    }, 600);
     return;
   }
 
@@ -1544,38 +1625,70 @@ function initLeafletMap() {
   if (!mapContainer || leafletMap) return;
 
   try {
-    // Center on LPU Academic Spine (Block 34 / Unipolis)
+    // Center on LPU Academic Spine (Block 34 / Unipolis, Phagwara, Punjab)
     leafletMap = L.map('liveLeafletMap', {
-      center: [31.25435, 75.70425],
-      zoom: 16.5,
-      minZoom: 14,
+      center: [31.2536, 75.7037],
+      zoom: 16,
+      minZoom: 13,
       maxZoom: 19,
+      zoomSnap: 0.5,
       zoomControl: true
     });
 
-    // High performance OpenStreetMap tiles
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    // High performance CartoDB Voyager tiles (crisp streets, colorful buildings, zero rate-limiting)
+    const primaryTiles = L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
       maxZoom: 19,
-      attribution: '© OpenStreetMap contributors | LPU Smart Campus GIS'
+      subdomains: 'abcd',
+      attribution: '© OpenStreetMap contributors, © CARTO | LPU Smart Campus GIS'
     }).addTo(leafletMap);
+
+    // Automatic fallback to OpenStreetMap tiles if CARTO fails
+    primaryTiles.on('tileerror', function() {
+      console.warn('Primary map tiles unavailable, loading OpenStreetMap tiles');
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19,
+        attribution: '© OpenStreetMap contributors'
+      }).addTo(leafletMap);
+    });
 
     // Dedicated Layer Groups
     routeGpsLayer = L.layerGroup().addTo(leafletMap);
     peerMarkersLayer = L.layerGroup().addTo(leafletMap);
     userGpsLayer = L.layerGroup().addTo(leafletMap);
 
-    // Plot Landmark Beacons
+    // Plot Landmark Beacons (Block 34, 36, 37, Gates, Hubs)
     plotCampusLandmarkMarkers();
 
     // Render Student Radar Pins & Cards
     renderStudentRadarMarkers();
     renderStudentRadarCards();
 
+    // Hide loader and recalculate layout
+    primaryTiles.on('load', function() {
+      const loader = document.getElementById('mapLoader');
+      if (loader) loader.classList.add('hidden');
+    });
+
+    setTimeout(() => {
+      if (leafletMap) leafletMap.invalidateSize();
+      const loader = document.getElementById('mapLoader');
+      if (loader) loader.classList.add('hidden');
+    }, 300);
+
+    setTimeout(() => {
+      if (leafletMap) leafletMap.invalidateSize();
+    }, 1000);
+
+    window.addEventListener('resize', () => {
+      if (leafletMap) leafletMap.invalidateSize();
+    });
+
     // Fetch live peers from server if available
     refreshGpsPeers();
 
   } catch (err) {
     console.error('Error initializing Leaflet live map:', err);
+    switchMapView('schematic');
   }
 }
 
@@ -2125,17 +2238,21 @@ function switchMapView(mode) {
     if (svgContainer) svgContainer.classList.add('hidden');
 
     if (gisTab) {
-      gisTab.className = 'px-3.5 py-1.5 rounded-xl bg-emerald-600 text-white font-bold text-xs flex items-center gap-1.5 shadow-sm transition';
+      gisTab.className = 'px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-bold text-xs flex items-center gap-1.5 shadow-sm transition';
     }
     if (schematicTab) {
-      schematicTab.className = 'px-3.5 py-1.5 rounded-xl bg-transparent hover:bg-slate-800 text-slate-300 font-bold text-xs flex items-center gap-1.5 transition';
+      schematicTab.className = 'px-3 py-1.5 rounded-lg bg-transparent hover:bg-slate-800 text-slate-300 font-bold text-xs flex items-center gap-1.5 transition';
     }
 
-    // Refresh leaflet sizing to prevent tile misalignment
+    // Refresh leaflet sizing to guarantee crisp tile rendering
     setTimeout(() => {
       if (leafletMap) leafletMap.invalidateSize();
       if (currentActiveRoute) drawGpsRouteOnMap(currentActiveRoute.path);
-    }, 150);
+    }, 100);
+
+    setTimeout(() => {
+      if (leafletMap) leafletMap.invalidateSize();
+    }, 400);
 
   } else {
     // Schematic Blueprint Mode
@@ -2143,10 +2260,10 @@ function switchMapView(mode) {
     if (svgContainer) svgContainer.classList.remove('hidden');
 
     if (gisTab) {
-      gisTab.className = 'px-3.5 py-1.5 rounded-xl bg-transparent hover:bg-slate-800 text-slate-300 font-bold text-xs flex items-center gap-1.5 transition';
+      gisTab.className = 'px-3 py-1.5 rounded-lg bg-transparent hover:bg-slate-800 text-slate-300 font-bold text-xs flex items-center gap-1.5 transition';
     }
     if (schematicTab) {
-      schematicTab.className = 'px-3.5 py-1.5 rounded-xl bg-emerald-600 text-white font-bold text-xs flex items-center gap-1.5 shadow-sm transition';
+      schematicTab.className = 'px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-bold text-xs flex items-center gap-1.5 shadow-sm transition';
     }
 
     if (currentActiveRoute) drawActiveRouteOnSVG(currentActiveRoute.path);

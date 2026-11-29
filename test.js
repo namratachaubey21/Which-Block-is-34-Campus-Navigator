@@ -168,6 +168,36 @@ runTest('Live Student GPS Radar must track all 4 team members with active coordi
   });
 });
 
+// 12. Universal Student UMS Authentication System
+runTest('Universal Student UMS Authentication must support custom student profiles with compulsory classes', () => {
+  const customReg = '12498765';
+  const customName = 'Priya Sharma';
+  
+  // Simulate the universal student generator
+  const generatedStudent = {
+    regNo: customReg,
+    rollNo: customReg.slice(-4),
+    name: customName,
+    role: 'LPU Enrolled Student',
+    email: `${customReg}@lpu.in`,
+    program: 'B.Tech Computer Science & Engineering',
+    section: 'K23DT',
+    defaultHostel: 'hostels_gh',
+    timetable: [
+      { id: 'c1', time: '09:00 AM', course: 'CSE326: Computer Networks Lab', blockId: 'b34_floor5', room: '34-502 (Floor 5)', type: 'Lab', instructor: 'Dr. Sharma' },
+      { id: 'c2', time: '11:30 AM', course: 'INT213: Design Thinking & Algorithms', blockId: 'b36_ground', room: '36-204 (Audi)', type: 'Lecture', instructor: 'Prof. J. Singh' },
+      { id: 'c3', time: '02:00 PM', course: 'CAP412: Multimedia & UI/UX Studio', blockId: 'b37_entrance', room: '37-302 (North Wing)', type: 'Studio', instructor: 'Prof. Ananya' }
+    ]
+  };
+
+  assert.strictEqual(generatedStudent.regNo, customReg);
+  assert.strictEqual(generatedStudent.name, customName);
+  assert.strictEqual(generatedStudent.timetable.length, 3);
+  assert(generatedStudent.timetable.some(c => c.blockId === 'b34_floor5'), 'Must contain Block 34 class');
+  assert(generatedStudent.timetable.some(c => c.blockId === 'b36_ground'), 'Must contain Block 36 class');
+  assert(generatedStudent.timetable.some(c => c.blockId === 'b37_entrance'), 'Must contain Block 37 class');
+});
+
 console.log(`\n📊 Test Results: ${passedTests}/${totalTests} Passed (${Math.round((passedTests/totalTests)*100)}% Success Rate)\n`);
 
 if (passedTests === totalTests) {

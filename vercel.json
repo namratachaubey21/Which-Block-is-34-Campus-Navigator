@@ -25,7 +25,7 @@
       ]
     },
     {
-      "source": "/(sw.js|manifest.json)",
+      "source": "/(sw.js|manifest.json|app.js|index.html)",
       "headers": [
         {
           "key": "Cache-Control",

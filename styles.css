@@ -106,7 +106,10 @@
 #liveLeafletMap {
   background: #0f172a;
   font-family: inherit;
-  min-height: 540px;
+  width: 100% !important;
+  height: 540px !important;
+  min-height: 540px !important;
+  display: block !important;
 }
 
 /* Leaflet Dark Theme Controls & Overlays */

@@ -1740,29 +1740,31 @@ let currentTileStyle = 'street';
 let ecartMarkersLayer = null;
 let ecartInterval = null;
 
+let leafletRetryCount = 0;
+
 // Initialize Leaflet Live GIS Map
 function initLeafletMap() {
   if (typeof L === 'undefined') {
-    console.warn('Leaflet library loading... Scheduling retry');
-    setTimeout(() => {
-      if (typeof L !== 'undefined') {
-        initLeafletMap();
-      } else {
-        console.warn('Leaflet CDN unavailable. Switching to Architectural Blueprint view.');
-        switchMapView('schematic');
-      }
-    }, 400);
-    return;
+    if (leafletRetryCount < 10) {
+      leafletRetryCount++;
+      setTimeout(initLeafletMap, 250);
+      return;
+    } else {
+      console.warn('Leaflet unavailable after retries. Switching to Architectural Blueprint view.');
+      switchMapView('schematic');
+      const l = document.getElementById('mapLoader');
+      if (l) l.classList.add('hidden');
+      return;
+    }
   }
 
   const mapContainer = document.getElementById('liveLeafletMap');
   if (!mapContainer || leafletMap) return;
 
-  // Immediate fade out of map loader so it NEVER hangs
+  // Immediate dismiss of map loader so it NEVER hangs
   const loader = document.getElementById('mapLoader');
   if (loader) {
-    loader.style.opacity = '0';
-    setTimeout(() => loader.classList.add('hidden'), 200);
+    loader.classList.add('hidden');
   }
 
   try {
@@ -2591,25 +2593,66 @@ async function updateCurrentUserGpsOnServer(lat, lng, accuracy) {
   } catch (e) {}
 }
 
-// Initializer (Browser execution)
-if (typeof window !== 'undefined' && typeof document !== 'undefined') {
-  document.addEventListener('DOMContentLoaded', () => {
+function bootNavigatorApp() {
+  try {
     initAuth();
-    populateDropdowns();
-    renderSVGMap();
-    initLeafletMap();
-    initDataConnection();
+  } catch (e) {
+    console.error("Auth init error:", e);
+  }
 
+  try {
+    populateDropdowns();
+  } catch (e) {
+    console.error("Dropdown init error:", e);
+  }
+
+  try {
+    renderSVGMap();
+  } catch (e) {
+    console.error("SVG Map init error:", e);
+  }
+
+  try {
+    initLeafletMap();
+  } catch (e) {
+    console.error("Leaflet Map init error:", e);
+  }
+
+  try {
+    initDataConnection();
+  } catch (e) {
+    console.error("Data connection init error:", e);
+  }
+
+  try {
     const searchInput = document.getElementById('globalSearchInput');
     if (searchInput) {
       searchInput.addEventListener('keydown', (e) => {
         if (e.key === 'Enter') handleSearchQuery(searchInput.value);
       });
     }
+  } catch (e) {}
 
-    // Auto trigger the primary pathway to Block 34
+  try {
     triggerBlock34Pathway();
-  });
+  } catch (e) {
+    console.error("Default pathway error:", e);
+  }
+}
+
+// Expose globally for instant browser trigger
+if (typeof window !== 'undefined') {
+  window.bootNavigatorApp = bootNavigatorApp;
+}
+
+// Immediate execution if DOM is ready, or on DOMContentLoaded
+if (typeof window !== 'undefined' && typeof document !== 'undefined') {
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bootNavigatorApp);
+  } else {
+    // DOM already interactive/complete! Boot immediately!
+    bootNavigatorApp();
+  }
 }
 
 // Module export for Node.js Automated Testing & Server Integration

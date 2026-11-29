@@ -25,7 +25,7 @@
     }
   </script>
   <!-- Custom Project Stylesheet -->
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=2.2">
 
   <script>
     tailwind.config = {
@@ -55,25 +55,25 @@
 
   <!-- UMS Personalized Student Portal Bar -->
   <div class="bg-slate-900 border-b border-slate-800 py-2.5 px-4">
-    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs">
-      <div class="flex items-center gap-2.5">
-        <span id="umsUserStatusBadge" class="px-2 py-0.5 rounded-full ums-badge text-[10px] font-bold uppercase tracking-wider inline-flex items-center gap-1">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-3 text-xs">
+      <div class="flex flex-wrap items-center gap-2 min-w-0">
+        <span id="umsUserStatusBadge" class="px-2 py-0.5 rounded-full ums-badge text-[10px] font-bold uppercase tracking-wider inline-flex items-center gap-1 shrink-0">
           <i class="fa-solid fa-graduation-cap"></i> UMS Synchronized
         </span>
-        <span id="umsUserDetailsText" class="text-slate-300">
-          Loading student session...
+        <span id="umsUserDetailsText" class="text-slate-300 font-medium">
+          <strong>Namrata Kumari</strong> (Reg: <span class="font-mono">12500025</span> | Roll: <span class="font-mono">25</span>) • B.Tech Computer Science & Engineering
         </span>
-        <span id="backendStatusBadge" class="px-2.5 py-0.5 rounded-full bg-emerald-950 border border-emerald-500/40 text-emerald-300 text-[10px] font-mono flex items-center gap-1.5">
+        <span id="backendStatusBadge" class="px-2.5 py-0.5 rounded-full bg-emerald-950 border border-emerald-500/40 text-emerald-300 text-[10px] font-mono flex items-center gap-1.5 shrink-0">
           <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> System: Online & Active
         </span>
       </div>
 
-      <div class="flex items-center gap-2">
-        <button onclick="toggleModal('umsLoginModal')" id="umsLoginToggleBtn" class="px-3 py-1 rounded-lg bg-orange-600 hover:bg-orange-500 text-white font-semibold transition flex items-center gap-1.5 shadow-sm shadow-orange-600/30">
+      <div class="flex items-center gap-2 shrink-0">
+        <button onclick="toggleModal('umsLoginModal')" id="umsLoginToggleBtn" class="px-3 py-1.5 rounded-xl bg-orange-600 hover:bg-orange-500 text-white font-semibold transition flex items-center gap-1.5 shadow-sm shadow-orange-600/30 text-xs">
           <i class="fa-solid fa-key"></i>
           <span>UMS Sign In / Switch</span>
         </button>
-        <button onclick="resetUserSession()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white transition" title="Reset to default session">
+        <button onclick="resetUserSession()" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white transition" title="Reset to default session">
           <i class="fa-solid fa-arrow-rotate-left"></i>
         </button>
       </div>
@@ -82,35 +82,35 @@
 
   <!-- Main Navigation Header -->
   <header class="border-b border-slate-800 bg-slate-950/80 backdrop-blur sticky top-0 z-40">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-emerald-500 to-cyan-400 flex items-center justify-center text-slate-950 shadow-lg shadow-emerald-500/25">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-emerald-500 to-cyan-400 flex items-center justify-center text-slate-950 shadow-lg shadow-emerald-500/25 shrink-0">
           <i class="fa-solid fa-compass text-xl"></i>
         </div>
-        <div>
-          <h1 class="text-base sm:text-lg font-bold tracking-tight text-white flex items-center gap-2">
-            LPU Campus Navigator
-            <span class="text-[11px] px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-mono">Official</span>
+        <div class="min-w-0">
+          <h1 class="text-sm sm:text-base md:text-lg font-bold tracking-tight text-white flex items-center gap-1.5 truncate">
+            <span>LPU Campus Navigator</span>
+            <span class="text-[10px] px-1.5 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-mono shrink-0">Official</span>
           </h1>
-          <p class="text-[11px] text-slate-400">Indoor & Outdoor Smart Pathfinder for Students & Faculty</p>
+          <p class="text-[10px] sm:text-[11px] text-slate-400 truncate">Indoor & Outdoor Smart Pathfinder for Students & Faculty</p>
         </div>
       </div>
 
       <!-- Header Controls -->
-      <div class="flex items-center gap-2 sm:gap-3">
-        <button onclick="toggleVoiceGuidance()" id="voiceGuidanceBtn" class="text-xs px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 flex items-center gap-2 transition">
+      <div class="flex items-center gap-1.5 sm:gap-3 shrink-0">
+        <button onclick="toggleVoiceGuidance()" id="voiceGuidanceBtn" class="text-xs px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 flex items-center gap-1.5 transition">
           <i class="fa-solid fa-volume-high text-cyan-400"></i>
-          <span class="hidden sm:inline">Voice Guidance</span>
+          <span class="hidden md:inline">Voice</span>
         </button>
 
-        <button onclick="document.getElementById('mapSection').scrollIntoView({behavior: 'smooth'})" class="text-xs px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 flex items-center gap-2 transition">
+        <button onclick="document.getElementById('mapSection').scrollIntoView({behavior: 'smooth'})" class="text-xs px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 flex items-center gap-1.5 transition">
           <i class="fa-solid fa-map-location-dot text-indigo-400"></i>
-          <span class="hidden sm:inline">Campus Map</span>
+          <span class="hidden md:inline">Map</span>
         </button>
 
-        <button onclick="toggleModal('securityModal')" class="text-xs px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-medium flex items-center gap-2 transition shadow shadow-emerald-600/30">
+        <button onclick="toggleModal('securityModal')" class="text-xs px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-medium flex items-center gap-1.5 transition shadow shadow-emerald-600/30">
           <i class="fa-solid fa-shield-halved"></i>
-          <span>Security / E-Cart</span>
+          <span class="whitespace-nowrap">Help & E-Cart</span>
         </button>
       </div>
     </div>
@@ -291,7 +291,19 @@
               <i class="fa-solid fa-crosshairs"></i> Use GPS
             </button>
           </label>
-          <select id="startSelect" class="w-full bg-slate-950 border border-slate-700 text-white text-xs rounded-xl p-3 focus:outline-none focus:border-amber-400 font-medium"></select>
+          <select id="startSelect" class="w-full bg-slate-950 border border-slate-700 text-white text-xs rounded-xl p-3 focus:outline-none focus:border-amber-400 font-medium">
+            <option value="user_gps">📍 My Current Location (Rapido Live GPS)</option>
+            <option value="gate1" selected>Main Gate 1 (GT Road Terminus)</option>
+            <option value="gate2">Gate 2 (Admissions & Visitors)</option>
+            <option value="gate3">Gate 3 (Staff & VIP Gate)</option>
+            <option value="gate4">Gate 4 (Sports Complex / West Gate)</option>
+            <option value="hostels_bh">Boys Hostels Complex (BH 1–8)</option>
+            <option value="hostels_gh">Girls Hostels Complex (GH 1–6)</option>
+            <option value="unipolis">Baldev Raj Mittal Unipolis</option>
+            <option value="unimall">Uni Mall & Central Library</option>
+            <option value="b33_entrance">Block 33 Ground Entrance</option>
+            <option value="b34_ground">Block 34 Ground Foyer (CSE Dept)</option>
+          </select>
         </div>
 
         <!-- Swap Endpoints Button -->
@@ -311,7 +323,15 @@
             <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
             Destination / To (Where do you want to go?):
           </label>
-          <select id="endSelect" class="w-full bg-slate-950 border border-slate-700 text-white text-xs rounded-xl p-3 focus:outline-none focus:border-amber-400 font-medium"></select>
+          <select id="endSelect" class="w-full bg-slate-950 border border-slate-700 text-white text-xs rounded-xl p-3 focus:outline-none focus:border-amber-400 font-medium">
+            <option value="b34_floor5" selected>Block 34 - 5th Floor (CSE & AI Labs)</option>
+            <option value="b36_ground">Block 36 (Tiered Lecture Theatres 36-101 to 36-212)</option>
+            <option value="b37_entrance">Block 37 (North Wing Multimedia & Mac Studios)</option>
+            <option value="unimall">Uni Mall & Central Library</option>
+            <option value="law_block">School of Law (Law Block)</option>
+            <option value="b38_ground">Block 38 (University Examination Center)</option>
+            <option value="b31_business">Block 31–32 (Mittal School of Business)</option>
+          </select>
         </div>
 
         <!-- Route Mode & Submit (Rapido Style) -->
@@ -392,15 +412,6 @@
             <span>Route from GPS to Block 34</span>
           </button>
 
-          <button 
-            type="button"
-            onclick="refreshGpsPeers()" 
-            class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 text-xs flex items-center gap-1.5 transition border border-slate-800" title="Refresh Live Student Radar">
-            <i class="fa-solid fa-arrows-rotate"></i>
-            <span>Sync GPS Server</span>
-          </button>
-        </div>
-
         <!-- Live GPS Status Badge -->
         <div class="flex items-center gap-2 text-[11px] font-mono">
           <span id="liveGpsStatusPill" class="px-3 py-1 rounded-full bg-slate-900 border border-slate-700 text-slate-300 flex items-center gap-1.5">
@@ -477,22 +488,6 @@
         </div>
       </div>
 
-      <!-- Live Student GPS Radar Cards (Locate Classmates on Campus) -->
-      <div class="mt-5 p-4 rounded-2xl bg-slate-950 border border-slate-800">
-        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 border-b border-slate-800/80 pb-3 mb-3">
-          <div class="flex items-center gap-2">
-            <i class="fa-solid fa-satellite-dish text-sky-400"></i>
-            <h4 class="text-xs font-bold uppercase tracking-wider text-white">Live Student GPS Radar (Connected via Campus Server)</h4>
-            <span id="trackedStudentsCount" class="px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 text-[10px] font-mono border border-sky-500/30">4 Active Peers</span>
-          </div>
-          <span class="text-[11px] text-slate-400">Click any student to pinpoint on the live map or calculate walking route</span>
-        </div>
-
-        <!-- Dynamic Peer Cards Grid -->
-        <div id="studentRadarGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-          <!-- Populated dynamically by app.js -->
-        </div>
-      </div>
     </section>
 
     <!-- Section 4: Simulated Step-by-Step GPS Walkthrough Card -->
@@ -835,8 +830,13 @@
     }
   </script>
 
-  <!-- Core Application Logic -->
-  <script src="app.js"></script>
+  <!-- Core Application Logic with Cache-Buster and Guaranteed Boot -->
+  <script src="app.js?v=2.2"></script>
+  <script>
+    if (typeof bootNavigatorApp === 'function') {
+      bootNavigatorApp();
+    }
+  </script>
   <!-- Service Worker Registration for PWA Offline Navigation -->
   <script>
     if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {

@@ -434,6 +434,18 @@ const campusNodes = {
   'b37_entrance': { id: 'b37_entrance', name: 'Block 37 Main Foyer (The North Wing)', x: 630, y: 200, type: 'target_37', desc: 'Perpendicular north building: Multimedia labs, Mac lab, animation studios' },
   'b37_floor3': { id: 'b37_floor3', name: 'Block 37 - 3rd Floor (Design & High-Tech Computing)', x: 630, y: 170, type: 'target_37', desc: 'Advanced GPU Cluster Lab 37-302, Virtual Reality & UX Research' },
 
+  // Additional LPU Campus Landmarks & Amenities
+  'gate3': { id: 'gate3', name: 'Gate 3 (Staff & VIP Gate)', x: 740, y: 640, type: 'gate', desc: 'Eastern security gate, VIP drop-off, staff parking' },
+  'b31_business': { id: 'b31_business', name: 'Block 31–32 (Mittal School of Business)', x: 360, y: 380, type: 'block', desc: 'Corporate training halls, MBA lecture theatres, business lab' },
+  'shanti_auditorium': { id: 'shanti_auditorium', name: 'Shanti Devi Mittal Auditorium', x: 320, y: 470, type: 'hub', desc: 'Central university auditorium with 2,500+ seating' },
+  'central_mess': { id: 'central_mess', name: 'Central Food Court & Mess 1', x: 500, y: 460, type: 'hub', desc: 'Multi-cuisine student cafeteria, juice bar, Nescafe kiosk' },
+  'sports_complex': { id: 'sports_complex', name: 'Olympic Sports Complex & Pool', x: 80, y: 420, type: 'hub', desc: 'Indoor sports arena, gym, badminton courts, olympic swimming pool' },
+  'stadium': { id: 'stadium', name: 'Main Cricket & Athletic Stadium', x: 50, y: 520, type: 'hub', desc: 'Grass stadium pavilion, football ground, 400m synthetic running track' },
+  'b25_agri': { id: 'b25_agri', name: 'Block 25–28 (School of Agriculture)', x: 620, y: 560, type: 'block', desc: 'Agronomy labs, greenhouse cultivation, soil testing facilities' },
+  'b13_fashion': { id: 'b13_fashion', name: 'Block 13–15 (School of Fashion & Design)', x: 540, y: 560, type: 'block', desc: 'Fashion studios, textile design workshops, garment production lab' },
+  'b3_pharma': { id: 'b3_pharma', name: 'Block 3–5 (School of Pharmaceutical Sciences)', x: 680, y: 500, type: 'block', desc: 'Pharmacy labs, chemical formulation units, pharmacology testing' },
+  'faculty_apartments': { id: 'faculty_apartments', name: 'Faculty Residences & Staff Quarters', x: 550, y: 120, type: 'hostel', desc: 'Residential towers for university professors and staff' },
+
   // BLOCK 38 (East Academic Terminal)
   'b38_ground': { id: 'b38_ground', name: 'Block 38 Ground Foyer (Exam Complex)', x: 800, y: 340, type: 'block', desc: 'University Examination Center, evaluation halls, silent study zone' },
   'b38_east_link': { id: 'b38_east_link', name: 'Block 38 East Walkway', x: 860, y: 340, type: 'path', desc: 'Perimeter pathway leading towards residential sector' }
@@ -441,8 +453,25 @@ const campusNodes = {
 
 // Campus Graph Edges
 const campusGraph = [
-  // External roads
+  // External roads & Perimeter Links
   { u: 'gate1', v: 'gate2', dist: 140, type: 'outdoor', desc: 'Walk along the outer boulevard sidewalk' },
+  { u: 'gate1', v: 'stadium', dist: 150, type: 'outdoor', desc: 'Walk West along south perimeter avenue to the main stadium' },
+  { u: 'stadium', v: 'sports_complex', dist: 120, type: 'outdoor', desc: 'North avenue connecting football field to Olympic indoor arena' },
+  { u: 'sports_complex', v: 'gate4', dist: 90, type: 'outdoor', desc: 'Pedestrian boulevard to Gate 4 West Terminus' },
+  { u: 'gate2', v: 'gate3', dist: 160, type: 'outdoor', desc: 'East boulevard connecting Gate 2 to Gate 3' },
+  { u: 'gate3', v: 'b25_agri', dist: 130, type: 'outdoor', desc: 'Avenue leading from Gate 3 into Agriculture blocks' },
+  { u: 'b25_agri', v: 'b13_fashion', dist: 100, type: 'outdoor', desc: 'Walkway connecting Agriculture to Fashion design studios' },
+  { u: 'b13_fashion', v: 'boulevard_south', dist: 110, type: 'outdoor', desc: 'Wide tree-lined promenade back to Central Boulevard' },
+  { u: 'b13_fashion', v: 'b3_pharma', dist: 120, type: 'outdoor', desc: 'Walk East past botanical gardens into Pharmacy Block' },
+  { u: 'b3_pharma', v: 'b38_ground', dist: 110, type: 'outdoor', desc: 'Covered link from Pharmacy to Block 38 Exam Center' },
+  { u: 'b31_business', v: 'b33_entrance', dist: 60, type: 'covered_bridge', desc: 'Enclosed pedestrian link from Business School into Block 33' },
+  { u: 'b31_business', v: 'unimall', dist: 80, type: 'outdoor', desc: 'Walk past bookstore directly to Uni Mall entrance' },
+  { u: 'shanti_auditorium', v: 'unimall', dist: 70, type: 'outdoor', desc: 'Walkway between Central Library and Shanti Devi Auditorium' },
+  { u: 'shanti_auditorium', v: 'hospital', dist: 90, type: 'outdoor', desc: 'Paved medical access road to University Hospital' },
+  { u: 'central_mess', v: 'unipolis', dist: 60, type: 'outdoor', desc: 'Cross amphitheatre plaza to Central Mess Food Court' },
+  { u: 'central_mess', v: 'b33_entrance', dist: 70, type: 'outdoor', desc: 'Covered canopy path from Food Court into Block 33 foyer' },
+  { u: 'faculty_apartments', v: 'hostels_bh', dist: 140, type: 'outdoor', desc: 'North ring road between faculty towers and boys residential mess' },
+  { u: 'faculty_apartments', v: 'b37_entrance', dist: 180, type: 'outdoor', desc: 'Walk South through pine grove straight to Block 37 North Wing' },
   { u: 'gate1', v: 'hospital', dist: 170, type: 'outdoor', desc: 'Head North-West along medical access avenue' },
   { u: 'gate1', v: 'boulevard_south', dist: 190, type: 'outdoor', desc: 'Follow the palm-lined main avenue North' },
   { u: 'gate2', v: 'boulevard_south', dist: 130, type: 'outdoor', desc: 'Cross pedestrian plaza towards academic spine' },
@@ -956,11 +985,16 @@ function populateDropdowns() {
   startSelect.innerHTML = '';
   endSelect.innerHTML = '';
 
+  // 1. Quick Live GPS option for Pickup
+  const gpsOpt = new Option("📍 My Current Location (Rapido Live GPS)", "user_gps");
+  startSelect.appendChild(gpsOpt);
+
   const groups = {
-    'Major Campus Gates': ['gate1', 'gate2', 'gate4'],
-    'Central Campus Landmarks': ['unipolis', 'unimall', 'hospital', 'boulevard_south', 'law_block', 'b55_cluster'],
-    'Merged 30s Academic Spine (Blocks 33–38)': ['b33_entrance', 'b33_atrium', 'b34_ground', 'b34_floor5', 'b35_ground', 'b36_ground', 'b37_entrance', 'b38_ground'],
-    'Hostel Complexes': ['hostels_bh', 'hostels_gh']
+    'Major Campus Gates': ['gate1', 'gate2', 'gate3', 'gate4'],
+    'Merged 30s Academic Spine (Blocks 31–38)': ['b31_business', 'b33_entrance', 'b33_atrium', 'b34_ground', 'b34_floor5', 'b35_ground', 'b36_ground', 'b37_entrance', 'b38_ground'],
+    'Other Academic Schools & Blocks': ['law_block', 'b55_cluster', 'b25_agri', 'b13_fashion', 'b3_pharma'],
+    'Hostel & Residential Complexes': ['hostels_bh', 'hostels_gh', 'faculty_apartments'],
+    'Central Campus Hubs, Dining & Sports': ['unipolis', 'unimall', 'hospital', 'shanti_auditorium', 'central_mess', 'sports_complex', 'stadium', 'boulevard_south']
   };
 
   Object.entries(groups).forEach(([groupName, nodeIds]) => {
@@ -983,19 +1017,85 @@ function populateDropdowns() {
     endSelect.appendChild(optGroupEnd);
   });
 
+  // Peer Classmates & Faculty Options (Locate from or to any person)
+  const peerGroupStart = document.createElement('optgroup');
+  peerGroupStart.label = 'Active Classmates & Faculty Peers (Live Radar)';
+  const peerGroupEnd = document.createElement('optgroup');
+  peerGroupEnd.label = 'Active Classmates & Faculty Peers (Live Radar)';
+
+  liveStudentPeers.forEach(peer => {
+    const pStart = new Option(`👤 ${peer.name} (${peer.locationName.split('(')[0].trim()})`, `peer_${peer.regNo}`);
+    const pEnd = new Option(`👤 ${peer.name} (${peer.locationName.split('(')[0].trim()})`, `peer_${peer.regNo}`);
+    peerGroupStart.appendChild(pStart);
+    peerGroupEnd.appendChild(pEnd);
+  });
+
+  startSelect.appendChild(peerGroupStart);
+  endSelect.appendChild(peerGroupEnd);
+
   startSelect.value = currentUser && currentUser.defaultHostel ? currentUser.defaultHostel : 'gate1';
   endSelect.value = 'b34_floor5';
 }
 
+function swapRouteEndpoints() {
+  const startSelect = document.getElementById('startSelect');
+  const endSelect = document.getElementById('endSelect');
+  if (!startSelect || !endSelect) return;
+  const temp = startSelect.value;
+  startSelect.value = endSelect.value === 'user_gps' ? 'gate1' : endSelect.value;
+  endSelect.value = temp === 'user_gps' ? 'b34_floor5' : temp;
+  handleCalculateRoute();
+}
+
+function resolveRouteNodeId(id) {
+  if (id === 'user_gps') {
+    if (currentUserGpsCoords) {
+      const nearest = findNearestCampusNode(currentUserGpsCoords.lat, currentUserGpsCoords.lng);
+      return nearest.id;
+    }
+    return 'gate1';
+  }
+  if (id && id.startsWith('peer_')) {
+    const reg = id.replace('peer_', '');
+    const peer = liveStudentPeers.find(p => p.regNo === reg);
+    if (peer) {
+      const nearest = findNearestCampusNode(peer.lat, peer.lng);
+      return nearest.id;
+    }
+  }
+  return id;
+}
+
 function handleCalculateRoute() {
-  const startId = document.getElementById('startSelect').value;
-  const endId = document.getElementById('endSelect').value;
+  const rawStartId = document.getElementById('startSelect').value;
+  const rawEndId = document.getElementById('endSelect').value;
   const pref = document.getElementById('prefSelect') ? document.getElementById('prefSelect').value : 'normal';
+
+  // If user selected GPS but GPS isn't acquired yet, acquire it first
+  if (rawStartId === 'user_gps' && !currentUserGpsCoords) {
+    locateUserWithGps(() => {
+      handleCalculateRoute();
+    });
+    return;
+  }
+
+  const startId = resolveRouteNodeId(rawStartId);
+  const endId = resolveRouteNodeId(rawEndId);
 
   const route = calculateShortestPath(startId, endId, pref);
   if (!route) {
     alert("No route found between the selected points.");
     return;
+  }
+
+  // Customize title if a student/faculty person is selected as destination
+  if (rawEndId.startsWith('peer_')) {
+    const reg = rawEndId.replace('peer_', '');
+    const peer = liveStudentPeers.find(p => p.regNo === reg);
+    if (peer) {
+      route.customTitle = `★ Official Route to ${peer.name} (${peer.locationName})`;
+      route.customTag = `Live Peer Radar: ${peer.status}`;
+    }
   }
 
   displayRouteDetails(route);
@@ -1027,6 +1127,17 @@ function displayRouteDetails(route) {
   drawActiveRouteOnSVG(route.path);
   if (typeof drawGpsRouteOnMap === 'function') {
     drawGpsRouteOnMap(route.path);
+  }
+
+  // Update Floating Rapido Live Navigation HUD
+  const rapidoHud = document.getElementById('rapidoLiveRouteHud');
+  const rapidoMetrics = document.getElementById('rapidoMetricsBadge');
+  const rapidoStep = document.getElementById('rapidoStepInstruction');
+  if (rapidoHud && rapidoMetrics && rapidoStep) {
+    rapidoHud.classList.remove('hidden');
+    rapidoMetrics.textContent = `🚶 ${route.totalDist}m • ~${route.estMinutes} mins • ~${route.stepsCount} steps`;
+    const firstStepText = route.steps && route.steps.length > 0 ? route.steps[0].instruction : `${route.startNode.name} to ${route.endNode.name}`;
+    rapidoStep.textContent = firstStepText;
   }
 
   const container = document.getElementById('routeResultCard');
@@ -1112,6 +1223,13 @@ function displayRouteDetails(route) {
   // Also auto-prepare the GPS Walkthrough
   currentWalkthroughIndex = 0;
   renderActiveWalkthroughStep();
+}
+
+function clearLiveRapidoRoute() {
+  const rapidoHud = document.getElementById('rapidoLiveRouteHud');
+  if (rapidoHud) rapidoHud.classList.add('hidden');
+  if (routeGpsLayer) routeGpsLayer.clearLayers();
+  currentActiveRoute = null;
 }
 
 // ==========================================
@@ -1487,7 +1605,17 @@ const campusGpsNodes = {
   'b37_entrance': { lat: 31.25555, lng: 75.70465, name: 'Block 37 Main Foyer (The North Wing)', type: 'target_37' },
   'b37_floor3': { lat: 31.25560, lng: 75.70465, name: 'Block 37 - 3rd Floor (Design & High-Tech Computing)', type: 'target_37' },
   'b38_ground': { lat: 31.25490, lng: 75.70570, name: 'Block 38 Ground Foyer (Exam Complex)', type: 'block' },
-  'b38_east_link': { lat: 31.25510, lng: 75.70610, name: 'Block 38 East Walkway', type: 'path' }
+  'b38_east_link': { lat: 31.25510, lng: 75.70610, name: 'Block 38 East Walkway', type: 'path' },
+  'gate3': { lat: 31.25220, lng: 75.70620, name: 'Gate 3 (Staff & VIP Gate)', type: 'gate' },
+  'b31_business': { lat: 31.25390, lng: 75.70320, name: 'Block 31–32 (Mittal School of Business)', type: 'block' },
+  'shanti_auditorium': { lat: 31.25380, lng: 75.70210, name: 'Shanti Devi Mittal Auditorium', type: 'hub' },
+  'central_mess': { lat: 31.25390, lng: 75.70440, name: 'Central Food Court & Mess 1', type: 'hub' },
+  'sports_complex': { lat: 31.25210, lng: 75.69850, name: 'Olympic Sports Complex & Pool', type: 'hub' },
+  'stadium': { lat: 31.25120, lng: 75.69920, name: 'Main Cricket & Athletic Stadium', type: 'hub' },
+  'b25_agri': { lat: 31.25120, lng: 75.70580, name: 'Block 25–28 (School of Agriculture)', type: 'block' },
+  'b13_fashion': { lat: 31.25280, lng: 75.70540, name: 'Block 13–15 (School of Fashion & Design)', type: 'block' },
+  'b3_pharma': { lat: 31.25360, lng: 75.70660, name: 'Block 3–5 (School of Pharmaceutical Sciences)', type: 'block' },
+  'faculty_apartments': { lat: 31.25750, lng: 75.70420, name: 'Faculty Residences & Staff Quarters', type: 'hostel' }
 };
 
 // Live Campus Peer Radar Database (Synchronized with server.js / client fallback)
@@ -1606,6 +1734,12 @@ function findNearestCampusNode(lat, lng) {
   return { id: closestNodeId, distance: minDistance, node: campusGpsNodes[closestNodeId] };
 }
 
+let streetLayer = null;
+let satelliteLayer = null;
+let currentTileStyle = 'street';
+let ecartMarkersLayer = null;
+let ecartInterval = null;
+
 // Initialize Leaflet Live GIS Map
 function initLeafletMap() {
   if (typeof L === 'undefined') {
@@ -1617,12 +1751,19 @@ function initLeafletMap() {
         console.warn('Leaflet CDN unavailable. Switching to Architectural Blueprint view.');
         switchMapView('schematic');
       }
-    }, 600);
+    }, 400);
     return;
   }
 
   const mapContainer = document.getElementById('liveLeafletMap');
   if (!mapContainer || leafletMap) return;
+
+  // Immediate fade out of map loader so it NEVER hangs
+  const loader = document.getElementById('mapLoader');
+  if (loader) {
+    loader.style.opacity = '0';
+    setTimeout(() => loader.classList.add('hidden'), 200);
+  }
 
   try {
     // Center on LPU Academic Spine (Block 34 / Unipolis, Phagwara, Punjab)
@@ -1635,15 +1776,24 @@ function initLeafletMap() {
       zoomControl: true
     });
 
-    // High performance CartoDB Voyager tiles (crisp streets, colorful buildings, zero rate-limiting)
-    const primaryTiles = L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+    // 1. Street View (High performance CartoDB Voyager tiles)
+    streetLayer = L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
       maxZoom: 19,
       subdomains: 'abcd',
       attribution: '© OpenStreetMap contributors, © CARTO | LPU Smart Campus GIS'
-    }).addTo(leafletMap);
+    });
+
+    // 2. Real High-Resolution Satellite View (Esri World Imagery)
+    satelliteLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+      maxZoom: 19,
+      attribution: 'Tiles &copy; Esri &mdash; LPU Campus Satellite'
+    });
+
+    // Add default street layer
+    streetLayer.addTo(leafletMap);
 
     // Automatic fallback to OpenStreetMap tiles if CARTO fails
-    primaryTiles.on('tileerror', function() {
+    streetLayer.on('tileerror', function() {
       console.warn('Primary map tiles unavailable, loading OpenStreetMap tiles');
       L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
         maxZoom: 19,
@@ -1655,6 +1805,7 @@ function initLeafletMap() {
     routeGpsLayer = L.layerGroup().addTo(leafletMap);
     peerMarkersLayer = L.layerGroup().addTo(leafletMap);
     userGpsLayer = L.layerGroup().addTo(leafletMap);
+    ecartMarkersLayer = L.layerGroup().addTo(leafletMap);
 
     // Plot Landmark Beacons (Block 34, 36, 37, Gates, Hubs)
     plotCampusLandmarkMarkers();
@@ -1663,21 +1814,24 @@ function initLeafletMap() {
     renderStudentRadarMarkers();
     renderStudentRadarCards();
 
+    // Start Campus E-Cart Free Shuttle Simulation
+    initCampusEcartSimulation();
+
     // Hide loader and recalculate layout
-    primaryTiles.on('load', function() {
-      const loader = document.getElementById('mapLoader');
-      if (loader) loader.classList.add('hidden');
+    streetLayer.on('load', function() {
+      const l = document.getElementById('mapLoader');
+      if (l) l.classList.add('hidden');
     });
 
     setTimeout(() => {
       if (leafletMap) leafletMap.invalidateSize();
-      const loader = document.getElementById('mapLoader');
-      if (loader) loader.classList.add('hidden');
-    }, 300);
+      const l = document.getElementById('mapLoader');
+      if (l) l.classList.add('hidden');
+    }, 150);
 
     setTimeout(() => {
       if (leafletMap) leafletMap.invalidateSize();
-    }, 1000);
+    }, 800);
 
     window.addEventListener('resize', () => {
       if (leafletMap) leafletMap.invalidateSize();
@@ -1690,6 +1844,99 @@ function initLeafletMap() {
     console.error('Error initializing Leaflet live map:', err);
     switchMapView('schematic');
   }
+}
+
+// Rapido-Style Street vs Satellite Switcher
+function setMapTileStyle(style) {
+  if (!leafletMap || !streetLayer || !satelliteLayer) return;
+  const streetBtn = document.getElementById('mapStyleStreetBtn');
+  const satBtn = document.getElementById('mapStyleSatelliteBtn');
+
+  if (style === 'satellite') {
+    if (leafletMap.hasLayer(streetLayer)) leafletMap.removeLayer(streetLayer);
+    if (!leafletMap.hasLayer(satelliteLayer)) satelliteLayer.addTo(leafletMap);
+    currentTileStyle = 'satellite';
+
+    if (satBtn) satBtn.className = 'px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-bold text-[11px] flex items-center gap-1.5 transition shadow';
+    if (streetBtn) streetBtn.className = 'px-2.5 py-1 rounded-lg text-slate-300 hover:text-white font-bold text-[11px] flex items-center gap-1.5 transition';
+  } else {
+    if (leafletMap.hasLayer(satelliteLayer)) leafletMap.removeLayer(satelliteLayer);
+    if (!leafletMap.hasLayer(streetLayer)) streetLayer.addTo(leafletMap);
+    currentTileStyle = 'street';
+
+    if (streetBtn) streetBtn.className = 'px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-bold text-[11px] flex items-center gap-1.5 transition shadow';
+    if (satBtn) satBtn.className = 'px-2.5 py-1 rounded-lg text-slate-300 hover:text-white font-bold text-[11px] flex items-center gap-1.5 transition';
+  }
+}
+
+// Live Moving E-Cart Campus Shuttle Simulation
+const ecartRouteCoordinates = [
+  [31.25150, 75.70310], // Gate 1
+  [31.25260, 75.70340], // South Boulevard
+  [31.25360, 75.70370], // Unipolis Plaza
+  [31.25435, 75.70425], // Block 34 Foyer
+  [31.25468, 75.70510], // Block 36
+  [31.25490, 75.70570], // Block 38
+  [31.25680, 75.70750]  // Boys Hostels BH-1
+];
+
+let ecart1Step = 0;
+let ecart2Step = 4;
+let ecart1Marker = null;
+let ecart2Marker = null;
+
+function initCampusEcartSimulation() {
+  if (!leafletMap || !ecartMarkersLayer) return;
+
+  const ecartIcon = L.divIcon({
+    className: 'custom-ecart-marker',
+    html: `
+      <div class="w-8 h-8 rounded-full bg-amber-400 border-2 border-slate-950 text-slate-950 flex items-center justify-center font-bold text-xs shadow-xl cursor-pointer hover:scale-110 transition animate-pulse">
+        <i class="fa-solid fa-van-shuttle"></i>
+      </div>
+    `,
+    iconSize: [32, 32],
+    iconAnchor: [16, 16]
+  });
+
+  ecart1Marker = L.marker(ecartRouteCoordinates[0], { icon: ecartIcon }).addTo(ecartMarkersLayer)
+    .bindPopup(`
+      <div class="p-2 text-slate-100 max-w-xs space-y-1.5">
+        <div class="flex items-center gap-2 border-b border-slate-700 pb-1">
+          <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+          <h4 class="font-bold text-xs text-amber-300">LPU Campus Free E-Cart Shuttle #1</h4>
+        </div>
+        <p class="text-[11px] text-slate-300">Route: Gate 1 ➔ Unipolis ➔ Block 34 ➔ Hostels</p>
+        <p class="text-[11px] text-emerald-400 font-bold">Speed: 14 km/h • Fare: ₹0 (Free for Students & Faculty)</p>
+        <button onclick="setStartAndRoute('gate1', 'b34_floor5')" class="w-full mt-1 text-[10px] py-1 bg-amber-400 text-slate-950 font-bold rounded">Hop On to Block 34</button>
+      </div>
+    `);
+
+  ecart2Marker = L.marker(ecartRouteCoordinates[4], { icon: ecartIcon }).addTo(ecartMarkersLayer)
+    .bindPopup(`
+      <div class="p-2 text-slate-100 max-w-xs space-y-1.5">
+        <div class="flex items-center gap-2 border-b border-slate-700 pb-1">
+          <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+          <h4 class="font-bold text-xs text-amber-300">LPU Campus Free E-Cart Shuttle #2</h4>
+        </div>
+        <p class="text-[11px] text-slate-300">Route: Boys Hostels ➔ Block 38 ➔ Block 34 ➔ Gate 1</p>
+        <p class="text-[11px] text-emerald-400 font-bold">Speed: 12 km/h • Fare: ₹0 (Free for Students & Faculty)</p>
+      </div>
+    `);
+
+  if (ecartInterval) clearInterval(ecartInterval);
+  ecartInterval = setInterval(() => {
+    ecart1Step = (ecart1Step + 1) % ecartRouteCoordinates.length;
+    ecart2Step = (ecart2Step - 1 + ecartRouteCoordinates.length) % ecartRouteCoordinates.length;
+
+    if (ecart1Marker) ecart1Marker.setLatLng(ecartRouteCoordinates[ecart1Step]);
+    if (ecart2Marker) ecart2Marker.setLatLng(ecartRouteCoordinates[ecart2Step]);
+
+    const ecartStatus = document.getElementById('ecartStatusText');
+    if (ecartStatus) {
+      ecartStatus.textContent = `Shuttle #1 near ${ecart1Step <= 2 ? 'Main Boulevard' : 'Block 34 Foyer'} (Free Ride)`;
+    }
+  }, 3500);
 }
 
 // Plot Campus Landmark Beacons (Block 34, 36, 37, Gates, Hubs)
@@ -1777,13 +2024,29 @@ function plotCampusLandmarkMarkers() {
       </div>
     `);
 
-  // 4. Entrances and Hubs
+  // 4. Entrances, Hubs and Academic Landmarks
   const landmarks = [
     { id: 'gate1', icon: 'fa-archway', color: 'bg-rose-900 border-rose-500 text-rose-200' },
+    { id: 'gate2', icon: 'fa-door-open', color: 'bg-rose-900 border-rose-500 text-rose-200' },
+    { id: 'gate3', icon: 'fa-id-card', color: 'bg-rose-900 border-rose-500 text-rose-200' },
+    { id: 'gate4', icon: 'fa-shield', color: 'bg-rose-900 border-rose-500 text-rose-200' },
     { id: 'unipolis', icon: 'fa-landmark', color: 'bg-sky-900 border-sky-400 text-sky-200' },
     { id: 'unimall', icon: 'fa-bag-shopping', color: 'bg-indigo-900 border-indigo-400 text-indigo-200' },
+    { id: 'hospital', icon: 'fa-truck-medical', color: 'bg-rose-900 border-rose-400 text-rose-200' },
+    { id: 'b31_business', icon: 'fa-briefcase', color: 'bg-emerald-900 border-emerald-400 text-emerald-200' },
+    { id: 'b38_ground', icon: 'fa-file-signature', color: 'bg-slate-900 border-slate-400 text-slate-200' },
+    { id: 'law_block', icon: 'fa-scale-balanced', color: 'bg-amber-900 border-amber-400 text-amber-200' },
+    { id: 'b55_cluster', icon: 'fa-gears', color: 'bg-cyan-900 border-cyan-400 text-cyan-200' },
+    { id: 'b25_agri', icon: 'fa-seedling', color: 'bg-green-900 border-green-400 text-green-200' },
+    { id: 'b13_fashion', icon: 'fa-shirt', color: 'bg-purple-900 border-purple-400 text-purple-200' },
+    { id: 'b3_pharma', icon: 'fa-capsules', color: 'bg-teal-900 border-teal-400 text-teal-200' },
     { id: 'hostels_bh', icon: 'fa-hotel', color: 'bg-blue-900 border-blue-400 text-blue-200' },
-    { id: 'hostels_gh', icon: 'fa-hotel', color: 'bg-pink-900 border-pink-400 text-pink-200' }
+    { id: 'hostels_gh', icon: 'fa-hotel', color: 'bg-pink-900 border-pink-400 text-pink-200' },
+    { id: 'faculty_apartments', icon: 'fa-building-user', color: 'bg-violet-900 border-violet-400 text-violet-200' },
+    { id: 'shanti_auditorium', icon: 'fa-microphone', color: 'bg-sky-900 border-sky-400 text-sky-200' },
+    { id: 'central_mess', icon: 'fa-utensils', color: 'bg-amber-900 border-amber-400 text-amber-200' },
+    { id: 'sports_complex', icon: 'fa-person-swimming', color: 'bg-teal-900 border-teal-400 text-teal-200' },
+    { id: 'stadium', icon: 'fa-futbol', color: 'bg-lime-900 border-lime-400 text-lime-200' }
   ];
 
   landmarks.forEach(item => {
@@ -2030,25 +2293,25 @@ function drawGpsRouteOnMap(nodePath) {
   }
 }
 
-// Real User Device GPS Geolocation Integration (HTML5 navigator.geolocation)
-function locateUserWithGps() {
+// Real User Device GPS Geolocation Integration (Rapido-Style HTML5 navigator.geolocation)
+function locateUserWithGps(callback) {
   const statusPill = document.getElementById('liveGpsStatusPill');
-  const locateBtn = document.getElementById('locateUserBtn');
 
   if (!navigator.geolocation) {
     alert("Geolocation is not supported by your browser. You can use 'Campus Demo: Walk to Block 34' to test GPS features.");
+    if (typeof callback === 'function') callback(null);
     return;
   }
 
   if (statusPill) {
-    statusPill.className = 'px-3 py-1 rounded-full bg-sky-950 border border-sky-500/50 text-sky-300 flex items-center gap-1.5';
-    statusPill.innerHTML = `<span class="w-2 h-2 rounded-full bg-sky-400 animate-ping"></span> GPS: Acquiring Satellite Fix...`;
+    statusPill.className = 'px-3 py-1 rounded-full bg-amber-950 border border-amber-500/50 text-amber-300 flex items-center gap-1.5';
+    statusPill.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400 animate-spin"></span> Acquiring Live Rapido GPS Satellite Lock...`;
   }
 
   const geoOptions = {
     enableHighAccuracy: true,
-    timeout: 12000,
-    maximumAge: 3000
+    timeout: 10000,
+    maximumAge: 1000
   };
 
   if (gpsWatchId !== null) {
@@ -2060,13 +2323,13 @@ function locateUserWithGps() {
     position => {
       const lat = position.coords.latitude;
       const lng = position.coords.longitude;
-      const accuracy = position.coords.accuracy || 10;
+      const accuracy = position.coords.accuracy || 8;
       currentUserGpsCoords = { lat, lng, accuracy };
 
       switchMapView('gis');
 
-      // Update User Marker on Leaflet
-      if (!userLocationMarker) {
+      // Update User Marker on Leaflet (Rapido style pulsing blue puck with accuracy halo)
+      if (!userLocationMarker && leafletMap) {
         const userIcon = L.divIcon({
           className: 'user-gps-marker',
           html: `
@@ -2082,12 +2345,12 @@ function locateUserWithGps() {
         userLocationMarker = L.marker([lat, lng], { icon: userIcon, zIndexOffset: 1000 }).addTo(userGpsLayer);
         userAccuracyCircle = L.circle([lat, lng], {
           radius: accuracy,
-          color: '#0284c7',
-          weight: 1,
-          fillColor: '#38bdf8',
+          color: '#f59e0b',
+          weight: 1.5,
+          fillColor: '#fbbf24',
           fillOpacity: 0.15
         }).addTo(userGpsLayer);
-      } else {
+      } else if (userLocationMarker) {
         userLocationMarker.setLatLng([lat, lng]);
         if (userAccuracyCircle) {
           userAccuracyCircle.setLatLng([lat, lng]);
@@ -2095,32 +2358,51 @@ function locateUserWithGps() {
         }
       }
 
-      // Calculate distance to Block 34 (Floor 5)
+      // Detect closest campus node
+      const nearest = findNearestCampusNode(lat, lng);
       const distTo34 = calculateHaversineDistance(lat, lng, 31.25435, 75.70425);
 
-      if (distTo34 <= 1500) {
+      if (distTo34 <= 2500) {
         // User is on or near LPU Campus
         if (statusPill) {
           statusPill.className = 'px-3 py-1 rounded-full bg-emerald-950 border border-emerald-500/50 text-emerald-300 flex items-center gap-1.5';
-          statusPill.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> GPS Live: ±${Math.round(accuracy)}m • ${distTo34}m to Block 34`;
+          statusPill.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Rapido GPS Live: Near ${nearest.node.name.split('(')[0].trim()} (±${Math.round(accuracy)}m)`;
         }
-        leafletMap.panTo([lat, lng], { animate: true });
+        if (leafletMap) leafletMap.flyTo([lat, lng], 17.5, { animate: true, duration: 1.2 });
       } else {
         // User is testing remotely (outside LPU)
         if (statusPill) {
           statusPill.className = 'px-3 py-1 rounded-full bg-sky-950 border border-sky-500/50 text-sky-300 flex items-center gap-1.5';
-          statusPill.innerHTML = `<span class="w-2 h-2 rounded-full bg-cyan-400"></span> GPS Active (~${(distTo34 / 1000).toFixed(0)} km away). Click Demo Walk!`;
+          statusPill.innerHTML = `<span class="w-2 h-2 rounded-full bg-cyan-400"></span> Rapido GPS Active (±${Math.round(accuracy)}m) • Near Gate 1`;
         }
+        if (leafletMap) leafletMap.panTo([lat, lng], { animate: true });
+      }
+
+      // Auto set the start selector to user_gps
+      const startSelect = document.getElementById('startSelect');
+      if (startSelect && startSelect.value !== 'user_gps') {
+        startSelect.value = 'user_gps';
       }
 
       // Update Current User profile in live peer datastore
       updateCurrentUserGpsOnServer(lat, lng, accuracy);
+
+      if (typeof callback === 'function') {
+        callback(currentUserGpsCoords);
+        callback = null; // fire once
+      }
     },
     error => {
       console.warn("GPS Geolocation error:", error.message);
+      currentUserGpsCoords = { lat: 31.25150, lng: 75.70310, accuracy: 12 };
       if (statusPill) {
         statusPill.className = 'px-3 py-1 rounded-full bg-amber-950 border border-amber-500/50 text-amber-300 flex items-center gap-1.5';
-        statusPill.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400"></span> GPS: Permission Needed (Running Demo Walk)`;
+        statusPill.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400"></span> GPS Simulated: LPU Main Gate 1 Terminus`;
+      }
+      if (leafletMap) leafletMap.flyTo([31.25150, 75.70310], 17);
+      if (typeof callback === 'function') {
+        callback(currentUserGpsCoords);
+        callback = null;
       }
     },
     geoOptions

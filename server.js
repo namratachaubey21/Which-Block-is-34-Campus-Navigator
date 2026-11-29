@@ -74,6 +74,78 @@ let studentsData = {
   }
 };
 
+// In-memory Campus GPS Peer Datastore for Real-time Student Locator
+let liveGpsPeers = {
+  '12500025': {
+    regNo: '12500025',
+    rollNo: '25',
+    name: 'Namrata Kumari',
+    role: 'Group Leader',
+    avatarColor: '#10b981', // emerald
+    lat: 31.25435,
+    lng: 75.70425,
+    locationName: 'Block 34 (Floor 5 - Room 34-502, CSE Dept)',
+    status: 'In Class: CSE326 Lab',
+    speed: '0.0 m/s',
+    heading: 0,
+    accuracy: 3.2,
+    battery: '89%',
+    distToBlock34: '0m (Inside Target)',
+    lastUpdated: new Date().toISOString()
+  },
+  '12526252': {
+    regNo: '12526252',
+    rollNo: '28',
+    name: 'Shahzadi.c',
+    role: 'Team Member',
+    avatarColor: '#a855f7', // purple
+    lat: 31.25468,
+    lng: 75.70510,
+    locationName: 'Block 36 (Lecture Theatre 204)',
+    status: 'Attending Lecture: INT213',
+    speed: '0.3 m/s',
+    heading: 45,
+    accuracy: 4.1,
+    battery: '76%',
+    distToBlock34: '95m (~1.2 min walk)',
+    lastUpdated: new Date().toISOString()
+  },
+  '12504556': {
+    regNo: '12504556',
+    rollNo: '24',
+    name: 'Abhay Jaiswal',
+    role: 'Team Member',
+    avatarColor: '#3b82f6', // blue
+    lat: 31.25580,
+    lng: 75.70620,
+    locationName: 'East Spine Walkway near Boys Hostels',
+    status: 'Walking to Block 34',
+    speed: '1.2 m/s',
+    heading: 225,
+    accuracy: 4.8,
+    battery: '92%',
+    distToBlock34: '220m (~3 min walk)',
+    lastUpdated: new Date().toISOString()
+  },
+  '11218773': {
+    regNo: '11218773',
+    rollNo: '19',
+    name: 'Arman',
+    role: 'Team Member',
+    avatarColor: '#f59e0b', // amber
+    lat: 31.25340,
+    lng: 75.70330,
+    locationName: 'UniMall & Central Library Plaza',
+    status: 'Study Group at Library',
+    speed: '0.0 m/s',
+    heading: 0,
+    accuracy: 4.5,
+    battery: '68%',
+    distToBlock34: '145m (~2 min walk)',
+    lastUpdated: new Date().toISOString()
+  }
+};
+
 function getSurveyData() {
   const filePath = path.join(__dirname, 'survey_data.json');
   return JSON.parse(fs.readFileSync(filePath, 'utf8'));
@@ -179,6 +251,48 @@ if (express) {
     if (!studentsData[regNo].timetable) studentsData[regNo].timetable = [];
     studentsData[regNo].timetable.push(classItem);
     res.json({ success: true, timetable: studentsData[regNo].timetable });
+  });
+
+  // 6. Live Campus GPS Peer Radar API (Locate Students)
+  app.get('/api/gps/peers', (req, res) => {
+    res.json(Object.values(liveGpsPeers));
+  });
+
+  // 7. Update Student GPS Coordinates
+  app.post('/api/gps/update', (req, res) => {
+    const { regNo, name, role, lat, lng, locationName, status, speed, heading, accuracy, battery } = req.body || {};
+    if (!regNo || typeof lat !== 'number' || typeof lng !== 'number') {
+      return res.status(400).json({ success: false, error: 'Valid regNo, lat, and lng are required' });
+    }
+    
+    // Calculate distance to Block 34 (lat: 31.25435, lng: 75.70425) using Haversine
+    const dLat = (lat - 31.25435) * Math.PI / 180;
+    const dLng = (lng - 75.70425) * Math.PI / 180;
+    const a = Math.sin(dLat/2) * Math.sin(dLat/2) +
+              Math.cos(31.25435 * Math.PI / 180) * Math.cos(lat * Math.PI / 180) *
+              Math.sin(dLng/2) * Math.sin(dLng/2);
+    const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+    const distMeters = Math.round(6371000 * c);
+
+    liveGpsPeers[regNo] = {
+      ...(liveGpsPeers[regNo] || {}),
+      regNo,
+      name: name || (liveGpsPeers[regNo] ? liveGpsPeers[regNo].name : `Student (${regNo})`),
+      role: role || (liveGpsPeers[regNo] ? liveGpsPeers[regNo].role : 'Student'),
+      avatarColor: liveGpsPeers[regNo] ? liveGpsPeers[regNo].avatarColor : '#10b981',
+      lat,
+      lng,
+      locationName: locationName || `Campus Waypoint (${lat.toFixed(5)}, ${lng.toFixed(5)})`,
+      status: status || 'Active on Campus',
+      speed: speed || '0.0 m/s',
+      heading: heading || 0,
+      accuracy: accuracy || 5.0,
+      battery: battery || '85%',
+      distToBlock34: distMeters <= 20 ? '0m (Inside Target)' : `${distMeters}m (~${Math.max(1, Math.round(distMeters / 75))} min walk)`,
+      lastUpdated: new Date().toISOString()
+    };
+
+    res.json({ success: true, peer: liveGpsPeers[regNo] });
   });
 
   // Static Assets Serving
@@ -303,6 +417,61 @@ if (express) {
           studentsData[regNo] = newStudent;
           res.writeHead(200, { 'Content-Type': 'application/json' });
           res.end(JSON.stringify({ success: true, student: newStudent, source: 'backend-database' }));
+        } catch (e) {
+          res.writeHead(400, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({ success: false, error: 'Invalid JSON' }));
+        }
+      });
+      return;
+    }
+
+    // API 5: Live Campus GPS Peers GET
+    if (pathname === '/api/gps/peers') {
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify(Object.values(liveGpsPeers)));
+      return;
+    }
+
+    // API 6: Student GPS Location Update POST
+    if (pathname === '/api/gps/update' && req.method === 'POST') {
+      let body = '';
+      req.on('data', chunk => body += chunk);
+      req.on('end', () => {
+        try {
+          const { regNo, name, role, lat, lng, locationName, status, speed, heading, accuracy, battery } = JSON.parse(body || '{}');
+          if (!regNo || typeof lat !== 'number' || typeof lng !== 'number') {
+            res.writeHead(400, { 'Content-Type': 'application/json' });
+            res.end(JSON.stringify({ success: false, error: 'Valid regNo, lat, and lng are required' }));
+            return;
+          }
+          const dLat = (lat - 31.25435) * Math.PI / 180;
+          const dLng = (lng - 75.70425) * Math.PI / 180;
+          const a = Math.sin(dLat/2) * Math.sin(dLat/2) +
+                    Math.cos(31.25435 * Math.PI / 180) * Math.cos(lat * Math.PI / 180) *
+                    Math.sin(dLng/2) * Math.sin(dLng/2);
+          const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+          const distMeters = Math.round(6371000 * c);
+
+          liveGpsPeers[regNo] = {
+            ...(liveGpsPeers[regNo] || {}),
+            regNo,
+            name: name || (liveGpsPeers[regNo] ? liveGpsPeers[regNo].name : `Student (${regNo})`),
+            role: role || (liveGpsPeers[regNo] ? liveGpsPeers[regNo].role : 'Student'),
+            avatarColor: liveGpsPeers[regNo] ? liveGpsPeers[regNo].avatarColor : '#10b981',
+            lat,
+            lng,
+            locationName: locationName || `Campus Waypoint (${lat.toFixed(5)}, ${lng.toFixed(5)})`,
+            status: status || 'Active on Campus',
+            speed: speed || '0.0 m/s',
+            heading: heading || 0,
+            accuracy: accuracy || 5.0,
+            battery: battery || '85%',
+            distToBlock34: distMeters <= 20 ? '0m (Inside Target)' : `${distMeters}m (~${Math.max(1, Math.round(distMeters / 75))} min walk)`,
+            lastUpdated: new Date().toISOString()
+          };
+
+          res.writeHead(200, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({ success: true, peer: liveGpsPeers[regNo] }));
         } catch (e) {
           res.writeHead(400, { 'Content-Type': 'application/json' });
           res.end(JSON.stringify({ success: false, error: 'Invalid JSON' }));

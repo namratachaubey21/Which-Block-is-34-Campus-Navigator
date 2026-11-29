@@ -13,7 +13,9 @@ const {
   generatePathToBlock34,
   generatePathToBlock36,
   generatePathToBlock37,
-  mockUmsStudents
+  mockUmsStudents,
+  campusGpsNodes,
+  liveStudentPeers
 } = require('./app.js');
 
 console.log('🧪 Starting LPU Campus Navigator Automated Test Suite...\n');
@@ -127,6 +129,43 @@ runTest('Production PWA manifest and icons must exist', () => {
   assert(fs.existsSync(path.join(__dirname, 'sw.js')), 'sw.js missing');
   assert(fs.existsSync(path.join(__dirname, 'icon-192.svg')), 'icon-192.svg missing');
   assert(fs.existsSync(path.join(__dirname, 'icon-512.svg')), 'icon-512.svg missing');
+});
+
+// 10. Live Campus GPS Coordinates System
+runTest('Live GIS map nodes must contain valid LPU geographic coordinates', () => {
+  assert(campusGpsNodes, 'campusGpsNodes missing');
+  const gpsKeys = Object.keys(campusGpsNodes);
+  assert(gpsKeys.length >= 20, `Expected at least 20 GPS nodes, got ${gpsKeys.length}`);
+
+  gpsKeys.forEach(key => {
+    const node = campusGpsNodes[key];
+    assert(typeof node.lat === 'number' && node.lat >= 31.24 && node.lat <= 31.27, `Invalid Lat for ${key}: ${node.lat}`);
+    assert(typeof node.lng === 'number' && node.lng >= 75.69 && node.lng <= 75.72, `Invalid Lng for ${key}: ${node.lng}`);
+    assert(node.name && node.name.length > 0, `Missing name for ${key}`);
+  });
+
+  // Verify compulsory target Block 34 exists in GPS database
+  assert(campusGpsNodes['b34_floor5'], 'Block 34 Floor 5 GPS node missing');
+  assert(campusGpsNodes['b36_ground'], 'Block 36 Ground GPS node missing');
+  assert(campusGpsNodes['b37_entrance'], 'Block 37 North Wing GPS node missing');
+});
+
+// 11. Student GPS Peer Radar System
+runTest('Live Student GPS Radar must track all 4 team members with active coordinates', () => {
+  assert(Array.isArray(liveStudentPeers), 'liveStudentPeers must be an array');
+  assert.strictEqual(liveStudentPeers.length, 4, `Expected 4 active student peers, got ${liveStudentPeers.length}`);
+
+  const leader = liveStudentPeers.find(s => s.regNo === '12500025');
+  assert(leader, 'Group Leader (Namrata Kumari) missing from GPS radar');
+  assert.strictEqual(leader.role, 'Group Leader');
+  assert(leader.distToBlock34.includes('0m'), 'Leader should be stationed at Block 34 (Floor 5)');
+
+  liveStudentPeers.forEach(student => {
+    assert(student.regNo && student.name && student.avatarColor);
+    assert(typeof student.lat === 'number' && student.lat >= 31.24 && student.lat <= 31.27);
+    assert(typeof student.lng === 'number' && student.lng >= 75.69 && student.lng <= 75.72);
+    assert(student.distToBlock34 && student.distToBlock34.length > 0);
+  });
 });
 
 console.log(`\n📊 Test Results: ${passedTests}/${totalTests} Passed (${Math.round((passedTests/totalTests)*100)}% Success Rate)\n`);

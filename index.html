@@ -13,19 +13,17 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- FontAwesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <!-- Leaflet GIS Live Map (Self-Hosted Fast Local with CDN Fallback) -->
-  <link rel="stylesheet" href="leaflet.css">
+  <!-- Leaflet GIS Live Map (High Performance CDN with Local Fallback) -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-  <script src="leaflet.js"></script>
+  <link rel="stylesheet" href="leaflet.css">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script>
     if (typeof window.L === 'undefined') {
-      const s = document.createElement('script');
-      s.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
-      document.head.appendChild(s);
+      document.write('<script src="leaflet.js"><\/script>');
     }
   </script>
-  <!-- Custom Project Stylesheet -->
-  <link rel="stylesheet" href="styles.css?v=2.2">
+  <!-- Custom Project Stylesheet with Version Cache-Buster -->
+  <link rel="stylesheet" href="styles.css?v=2.3">
 
   <script>
     tailwind.config = {
@@ -669,7 +667,7 @@
       <form onsubmit="handleUmsLogin(event); return false;" class="space-y-3 text-xs">
         <div>
           <label class="block text-slate-300 font-semibold mb-1">Registration Number / Student ID <span class="text-rose-400">*</span>:</label>
-          <input id="umsRegInput" type="text" placeholder="e.g. 12500025, 12526252, or your Student ID" class="w-full p-2.5 rounded-xl bg-slate-950 border border-slate-800 text-white focus:outline-none focus:border-orange-500 font-mono" required />
+          <input id="umsRegInput" type="text" placeholder="e.g. 12500025, 12504556, or your Student ID" class="w-full p-2.5 rounded-xl bg-slate-950 border border-slate-800 text-white focus:outline-none focus:border-orange-500 font-mono" required />
         </div>
         <div>
           <label class="block text-slate-300 font-semibold mb-1">Student Full Name (Optional):</label>
@@ -831,18 +829,19 @@
   </script>
 
   <!-- Core Application Logic with Cache-Buster and Guaranteed Boot -->
-  <script src="app.js?v=2.2"></script>
+  <script src="app.js?v=2.3"></script>
   <script>
     if (typeof bootNavigatorApp === 'function') {
       bootNavigatorApp();
     }
   </script>
-  <!-- Service Worker Registration for PWA Offline Navigation -->
+  <!-- Service Worker Registration with Automatic Update Check -->
   <script>
     if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('/sw.js').then(reg => {
           console.log('[PWA] Service Worker registered successfully', reg.scope);
+          reg.update();
         }).catch(err => {
           console.log('[PWA] Service Worker registration failed', err);
         });

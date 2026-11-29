@@ -1,5 +1,7 @@
 {
-  "version": 2,
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "outputDirectory": ".",
   "cleanUrls": true,
   "trailingSlash": false,
   "headers": [
@@ -25,7 +27,7 @@
       ]
     },
     {
-      "source": "/(sw.js|manifest.json|app.js|index.html)",
+      "source": "/(sw.js|manifest.json|app.js|index.html|styles.css|leaflet.js|leaflet.css)",
       "headers": [
         {
           "key": "Cache-Control",
@@ -38,15 +40,9 @@
       "headers": [
         {
           "key": "Cache-Control",
-          "value": "public, max-age=86400, stale-while-revalidate=604800"
+          "value": "public, max-age=3600, stale-while-revalidate=86400"
         }
       ]
-    }
-  ],
-  "rewrites": [
-    {
-      "source": "/((?!.*\\.).*)",
-      "destination": "/index.html"
     }
   ]
 }

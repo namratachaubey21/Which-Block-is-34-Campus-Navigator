@@ -2,10 +2,10 @@
   "name": "lpu-campus-navigator-p10",
   "version": "1.0.0",
   "description": "LPU Campus Navigation System - P10: Which Block is 34? (Featuring Block 34, 36 & 37 Pathways)",
-  "main": "server.js",
+  "main": "index.html",
   "scripts": {
-    "start": "node server.js",
     "dev": "node server.js",
+    "server": "node server.js",
     "test": "node test.js"
   },
   "keywords": [
@@ -16,7 +16,7 @@
     "indoor-navigation",
     "pwa"
   ],
-  "author": "Namrata Kumari, Shahzadi.c, Abhay Jaiswal, Arman",
+  "author": "Namrata Kumari, Abhay Jaiswal, Arman",
   "license": "MIT",
   "dependencies": {
     "compression": "^1.7.4",
